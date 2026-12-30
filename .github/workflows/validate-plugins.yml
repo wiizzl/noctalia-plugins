@@ -1,0 +1,29 @@
+name: Lint plugins
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: lint-plugins-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    container: archlinux:latest
+    steps:
+      - name: Install Noctalia
+        run: pacman -Syu --noconfirm --needed git noctalia
+
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Lint plugins
+        run: noctalia plugins lint .
