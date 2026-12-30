@@ -1,4 +1,4 @@
-# wiizzl's Noctalia plugins
+# noctalia-plugins
 
 A personal plugin source for [Noctalia](https://github.com/noctalia-dev/noctalia).
 
